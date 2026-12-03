@@ -228,12 +228,28 @@ test.describe('Goethe C1 Preparations Blog Post', () => {
       }
     });
 
+    // Answer Disqus with an empty script instead of the real embed, so a test
+    // run never creates or touches a production thread (see issue #260)
+    await page.route(/disqus\.com/, (route) =>
+      route.fulfill({ contentType: 'application/javascript', body: '' })
+    );
+
     await page.goto('/2025/11/25/goethe-c1-preparations', { waitUntil: 'domcontentloaded' });
     await page.waitForLoadState('networkidle');
 
     // Disqus sets tracking cookies, so nothing from it may load before the
     // visitor clicks the button ("two-click" pattern, see issue #217)
     expect(disqusRequests).toEqual([]);
+
+    // Disqus stores the address it is given when a thread is first created, so
+    // it must be the production one in every environment (see issue #260)
+    const disqusPage = await page.evaluate(() => {
+      const config = { page: {} };
+      window.disqus_config.call(config);
+      return config.page;
+    });
+    expect(disqusPage.url).toBe('https://aistomin.com/2025/11/25/goethe-c1-preparations.html');
+    expect(disqusPage.identifier).toBe('/2025/11/25/goethe-c1-preparations');
 
     // The section shows a load button and a privacy note instead of the thread
     await expect(page.locator('.comments-section')).toBeVisible();

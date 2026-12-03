@@ -53,7 +53,9 @@ layout: default
     </p>
     <script>
       var disqus_config = function () {
-        this.page.url = '{{ site.url }}{{ page.url }}';
+        // `site.disqus_url`, not `site.url`: `jekyll serve` rewrites the latter to
+        // the local address, and Disqus keeps the first URL it sees for a thread.
+        this.page.url = '{{ site.disqus_url }}{{ page.url }}';
         this.page.identifier = '{{ page.id | default: page.url }}';
       };
       document.getElementById('load-comments').addEventListener('click', function () {

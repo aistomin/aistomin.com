@@ -4,6 +4,10 @@ description: >-
 
 baseurl: ''
 url: 'https://aistomin.com'
+# Address Disqus registers comment threads under. Deliberately not `url`:
+# `jekyll serve` replaces that with http://0.0.0.0:4000 in development, and
+# Disqus keeps the first address it sees for a thread.
+disqus_url: 'https://aistomin.com'
 
 plugins:
   - jekyll-feed
