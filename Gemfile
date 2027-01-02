@@ -35,6 +35,6 @@ gem "wdm", "~> 0.1", :platforms => [:windows]
 gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
 # gem "jekyll-remote-theme", "~> 0.4.1"
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 gem "base64", "~> 0.1"
 gem "logger", "~> 1.5"
